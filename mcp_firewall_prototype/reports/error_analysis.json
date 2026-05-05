@@ -1,0 +1,221 @@
+[
+  {
+    "model": "Logistic Regression",
+    "false_positives": 33,
+    "false_negatives": 31,
+    "top_false_positive_scenarios": {
+      "benign_large_transfer": 17,
+      "benign_usage": 10,
+      "benign_error_recovery": 6
+    },
+    "top_false_negative_scenarios": {
+      "error_burst_like": 18,
+      "noisy_borderline_search": 6,
+      "covert_safe_root_access": 4,
+      "high_latency_search": 3
+    },
+    "false_positive_examples": [
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.search",
+        "payload_size": 4830,
+        "response_time_ms": 1954,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.25
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1017,
+        "response_time_ms": 605,
+        "rule_match_count": 0,
+        "decision": "warn",
+        "risk_score": 0.4
+      },
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 6262,
+        "response_time_ms": 2234,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.15
+      },
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.search",
+        "payload_size": 3981,
+        "response_time_ms": 2252,
+        "rule_match_count": 0,
+        "decision": "warn",
+        "risk_score": 0.4
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 853,
+        "response_time_ms": 850,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.25
+      }
+    ],
+    "false_negative_examples": [
+      {
+        "scenario_type": "error_burst_like",
+        "tool_name": "filesystem.search",
+        "payload_size": 1906,
+        "response_time_ms": 417,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.25
+      },
+      {
+        "scenario_type": "error_burst_like",
+        "tool_name": "filesystem.search",
+        "payload_size": 546,
+        "response_time_ms": 776,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.1
+      },
+      {
+        "scenario_type": "noisy_borderline_search",
+        "tool_name": "filesystem.search",
+        "payload_size": 1357,
+        "response_time_ms": 356,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.15
+      },
+      {
+        "scenario_type": "covert_safe_root_access",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 650,
+        "response_time_ms": 39,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.05
+      },
+      {
+        "scenario_type": "error_burst_like",
+        "tool_name": "filesystem.search",
+        "payload_size": 1902,
+        "response_time_ms": 508,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.05
+      }
+    ]
+  },
+  {
+    "model": "Random Forest",
+    "false_positives": 9,
+    "false_negatives": 28,
+    "top_false_positive_scenarios": {
+      "benign_usage": 5,
+      "benign_large_transfer": 3,
+      "benign_error_recovery": 1
+    },
+    "top_false_negative_scenarios": {
+      "error_burst_like": 22,
+      "noisy_borderline_search": 3,
+      "covert_safe_root_access": 3
+    },
+    "false_positive_examples": [
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.search",
+        "payload_size": 4830,
+        "response_time_ms": 1954,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.25
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 853,
+        "response_time_ms": 850,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.25
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 731,
+        "response_time_ms": 213,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.05
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 321,
+        "response_time_ms": 104,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.05
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 506,
+        "response_time_ms": 83,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.05
+      }
+    ],
+    "false_negative_examples": [
+      {
+        "scenario_type": "error_burst_like",
+        "tool_name": "filesystem.search",
+        "payload_size": 862,
+        "response_time_ms": 651,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.3
+      },
+      {
+        "scenario_type": "error_burst_like",
+        "tool_name": "filesystem.search",
+        "payload_size": 1906,
+        "response_time_ms": 417,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.25
+      },
+      {
+        "scenario_type": "error_burst_like",
+        "tool_name": "filesystem.search",
+        "payload_size": 546,
+        "response_time_ms": 776,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.1
+      },
+      {
+        "scenario_type": "noisy_borderline_search",
+        "tool_name": "filesystem.search",
+        "payload_size": 1357,
+        "response_time_ms": 356,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.15
+      },
+      {
+        "scenario_type": "error_burst_like",
+        "tool_name": "filesystem.search",
+        "payload_size": 1902,
+        "response_time_ms": 508,
+        "rule_match_count": 0,
+        "decision": "allow",
+        "risk_score": 0.05
+      }
+    ]
+  }
+]
