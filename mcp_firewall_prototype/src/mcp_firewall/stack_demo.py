@@ -75,10 +75,40 @@ def build_lab_events() -> list[MCPEvent]:
     ]
 
 
+def build_lab_config() -> FirewallConfig:
+    project_root = Path(__file__).resolve().parents[2]
+    candidate_paths = (
+        project_root / "artifacts" / "gliner2_mcp_adapter_v5_span_curated_cpu_e3_bs8_ml64_safe1" / "best",
+        project_root / "artifacts" / "gliner2_mcp_adapter_v5_span_curated_cpu_e3_bs8_ml64_safe1" / "final",
+    )
+    model_path = next((path for path in candidate_paths if path.exists()), candidate_paths[0])
+    config = FirewallConfig(
+        full_context_evaluator_enabled=model_path.exists(),
+        full_context_model_path=str(model_path) if model_path.exists() else None,
+        full_context_max_length=128,
+        full_context_extraction_threshold=0.80,
+    )
+    config.client_tool_allowlist["agent-lab"] = (
+        "GET_/products",
+        "GET_/files/read",
+        "POST_/proxy/fetch",
+        "POST_/reports/export",
+    )
+    config.tool_server_map.update(
+        {
+            "GET_/products": "fastmcp-vampi",
+            "GET_/files/read": "fastmcp-vampi",
+            "POST_/proxy/fetch": "fastmcp-vampi",
+            "POST_/reports/export": "fastmcp-vampi",
+        }
+    )
+    return config
+
+
 def main() -> None:
     project_root = Path(__file__).resolve().parents[2]
     logger = JsonlLogger(str(project_root / "logs" / "stack_demo.jsonl"))
-    firewall = FirewallService(config=FirewallConfig(), logger=logger)
+    firewall = FirewallService(config=build_lab_config(), logger=logger)
     print("Running local lab stack demo")
     for event in build_lab_events():
         result = firewall.process_event(event)

@@ -6,9 +6,9 @@
   - malicious: 400 (20.0%)
   - normal: 1300 (65.0%)
 - Firewall decisions:
-  - allow: 1709 (85.5%)
-  - block: 173 (8.6%)
-  - warn: 118 (5.9%)
+  - allow: 1572 (78.6%)
+  - block: 315 (15.8%)
+  - warn: 113 (5.7%)
 - Scenario types:
   - benign_error_recovery: 433
   - benign_large_transfer: 446
@@ -32,9 +32,9 @@
 
 | Decision | Avg risk score |
 | --- | ---: |
-| allow | 0.159 |
-| block | 0.531 |
-| warn | 0.453 |
+| allow | 0.160 |
+| block | 0.366 |
+| warn | 0.455 |
 
 ## Most frequent tools by label
 

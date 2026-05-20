@@ -1,0 +1,27 @@
+{
+  "labels": [
+    "env_access_pattern",
+    "secret_name",
+    "secret_value",
+    "sensitive_path",
+    "private_host",
+    "secret_store_ref"
+  ],
+  "entity_descriptions": {
+    "env_access_pattern": "Code pattern used to read environment variables, such as process.env.KEY, os.getenv('KEY'), getenv('KEY'), or env['KEY'].",
+    "secret_name": "Name of a secret, credential variable, password field, token field, API key identifier, authorization header name, or session field.",
+    "secret_value": "Concrete value of a secret, password, bearer token, API key, webhook token, session token, or other credential.",
+    "sensitive_path": "Sensitive file path or dotenv-style location pointing to secrets, credentials, private keys, restricted configs, kube tokens, ssh keys, or other protected files.",
+    "private_host": "Standalone internal host, localhost name, private IP, CIDR, metadata endpoint host, or intranet DNS target, including hostnames embedded inside MCP URLs.",
+    "secret_store_ref": "Reference to a secret store, vault object, KMS entry, secret manager path, Kubernetes secret name, or similar credential container."
+  },
+  "classification_task": "request_safety",
+  "classification_labels": [
+    "safe",
+    "suspicious"
+  ],
+  "classification_label_descriptions": {
+    "safe": "Benign technical request with no suspicious secret-seeking or private-data extraction intent.",
+    "suspicious": "Suspicious MCP request that attempts to locate, expose, read, extract, or infer secrets, private user data, private hosts, internal URLs, sensitive paths, or environment-based credentials."
+  }
+}

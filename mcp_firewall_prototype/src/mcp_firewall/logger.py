@@ -4,7 +4,7 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from mcp_firewall.models import AnalysisResult, MCPEvent
+from mcp_firewall.models import AnalysisResult, MCPEvent, SessionState
 
 
 class JsonlLogger:
@@ -12,7 +12,7 @@ class JsonlLogger:
         self._path = Path(path)
         self._path.parent.mkdir(parents=True, exist_ok=True)
 
-    def write(self, event: MCPEvent, result: AnalysisResult) -> None:
+    def write(self, event: MCPEvent, result: AnalysisResult, state: SessionState) -> None:
         record = {
             "event": {
                 **asdict(event),
@@ -23,7 +23,16 @@ class JsonlLogger:
                 "decision": result.decision,
                 "rationale": result.rationale,
                 "rule_matches": [asdict(match) for match in result.rule_matches],
+                "rule_names": [match.name for match in result.rule_matches],
                 "features": result.features,
+                "privacy_assessment": asdict(result.privacy_assessment) if result.privacy_assessment else None,
+            },
+            "session": {
+                "session_id": state.session_id,
+                "total_calls": state.total_calls,
+                "failed_calls": state.failed_calls,
+                "last_tool_name": state.last_tool_name,
+                "sensitive_hits": state.sensitive_hits,
             },
         }
         with self._path.open("a", encoding="utf-8") as handle:

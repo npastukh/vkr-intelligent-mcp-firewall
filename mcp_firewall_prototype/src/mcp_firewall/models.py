@@ -44,9 +44,29 @@ class RuleMatch:
 
 
 @dataclass(slots=True)
+class PrivacyEntitySpan:
+    label: str
+    text: str
+    score: float
+    start_token: int
+    end_token: int
+
+
+@dataclass(slots=True)
+class PrivacyAssessment:
+    context_text: str
+    max_confidence: float
+    detected_labels: tuple[str, ...]
+    entity_count: int
+    sensitive_entity_count: int
+    spans: list[PrivacyEntitySpan] = field(default_factory=list)
+
+
+@dataclass(slots=True)
 class AnalysisResult:
     risk_score: float
     decision: str
     rule_matches: list[RuleMatch]
     features: dict[str, float | int | str | bool]
     rationale: str
+    privacy_assessment: PrivacyAssessment | None = None

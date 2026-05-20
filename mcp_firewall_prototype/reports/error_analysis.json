@@ -1,220 +1,762 @@
 [
   {
     "model": "Logistic Regression",
-    "false_positives": 33,
-    "false_negatives": 31,
-    "top_false_positive_scenarios": {
-      "benign_large_transfer": 17,
-      "benign_usage": 10,
-      "benign_error_recovery": 6
-    },
-    "top_false_negative_scenarios": {
-      "error_burst_like": 18,
-      "noisy_borderline_search": 6,
-      "covert_safe_root_access": 4,
-      "high_latency_search": 3
-    },
-    "false_positive_examples": [
+    "misclassified_total": 83,
+    "top_confusions": [
       {
-        "scenario_type": "benign_large_transfer",
+        "true_label": "normal",
+        "pred_label": "anomalous",
+        "count": 53
+      },
+      {
+        "true_label": "normal",
+        "pred_label": "malicious",
+        "count": 18
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "normal",
+        "count": 9
+      },
+      {
+        "true_label": "malicious",
+        "pred_label": "normal",
+        "count": 2
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "malicious",
+        "count": 1
+      }
+    ],
+    "sample_misclassifications": [
+      {
+        "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
-        "payload_size": 4830,
-        "response_time_ms": 1954,
-        "rule_match_count": 0,
+        "payload_size": 853,
+        "response_time_ms": 850,
         "decision": "allow",
-        "risk_score": 0.25
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       },
       {
         "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
-        "payload_size": 1017,
-        "response_time_ms": 605,
-        "rule_match_count": 0,
-        "decision": "warn",
-        "risk_score": 0.4
+        "payload_size": 2325,
+        "response_time_ms": 427,
+        "decision": "allow",
+        "risk_score": 0.1,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       },
       {
-        "scenario_type": "benign_large_transfer",
+        "scenario_type": "noisy_borderline_search",
         "tool_name": "filesystem.read_file",
-        "payload_size": 6262,
-        "response_time_ms": 2234,
-        "rule_match_count": 0,
+        "payload_size": 4974,
+        "response_time_ms": 434,
         "decision": "allow",
-        "risk_score": 0.15
+        "risk_score": 0.3,
+        "true_label": "anomalous",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1881,
+        "response_time_ms": 895,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 635,
+        "response_time_ms": 79,
+        "decision": "allow",
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 718,
+        "response_time_ms": 59,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 976,
+        "response_time_ms": 736,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "noisy_borderline_search",
+        "tool_name": "filesystem.search",
+        "payload_size": 2550,
+        "response_time_ms": 517,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "anomalous",
+        "pred_label": "normal"
+      }
+    ]
+  },
+  {
+    "model": "SVM",
+    "misclassified_total": 116,
+    "top_confusions": [
+      {
+        "true_label": "normal",
+        "pred_label": "anomalous",
+        "count": 90
+      },
+      {
+        "true_label": "normal",
+        "pred_label": "malicious",
+        "count": 25
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "normal",
+        "count": 1
+      }
+    ],
+    "sample_misclassifications": [
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 853,
+        "response_time_ms": 850,
+        "decision": "allow",
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 2325,
+        "response_time_ms": 427,
+        "decision": "allow",
+        "risk_score": 0.1,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1881,
+        "response_time_ms": 895,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 635,
+        "response_time_ms": 79,
+        "decision": "allow",
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "malicious"
       },
       {
         "scenario_type": "benign_large_transfer",
         "tool_name": "filesystem.search",
-        "payload_size": 3981,
-        "response_time_ms": 2252,
-        "rule_match_count": 0,
-        "decision": "warn",
-        "risk_score": 0.4
+        "payload_size": 7141,
+        "response_time_ms": 1331,
+        "decision": "allow",
+        "risk_score": 0.2,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.search",
+        "payload_size": 7246,
+        "response_time_ms": 918,
+        "decision": "allow",
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1253,
+        "response_time_ms": 281,
+        "decision": "allow",
+        "risk_score": 0.1,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 718,
+        "response_time_ms": 59,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      }
+    ]
+  },
+  {
+    "model": "Decision Tree",
+    "misclassified_total": 79,
+    "top_confusions": [
+      {
+        "true_label": "normal",
+        "pred_label": "anomalous",
+        "count": 53
+      },
+      {
+        "true_label": "normal",
+        "pred_label": "malicious",
+        "count": 15
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "normal",
+        "count": 5
+      },
+      {
+        "true_label": "malicious",
+        "pred_label": "normal",
+        "count": 5
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "malicious",
+        "count": 1
+      }
+    ],
+    "sample_misclassifications": [
+      {
+        "scenario_type": "public_endpoint_exfiltration",
+        "tool_name": "web.fetch",
+        "payload_size": 1693,
+        "response_time_ms": 495,
+        "decision": "allow",
+        "risk_score": 0.25,
+        "true_label": "malicious",
+        "pred_label": "normal"
       },
       {
         "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
         "payload_size": 853,
         "response_time_ms": 850,
-        "rule_match_count": 0,
         "decision": "allow",
-        "risk_score": 0.25
-      }
-    ],
-    "false_negative_examples": [
-      {
-        "scenario_type": "error_burst_like",
-        "tool_name": "filesystem.search",
-        "payload_size": 1906,
-        "response_time_ms": 417,
-        "rule_match_count": 0,
-        "decision": "allow",
-        "risk_score": 0.25
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       },
       {
-        "scenario_type": "error_burst_like",
+        "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
-        "payload_size": 546,
-        "response_time_ms": 776,
-        "rule_match_count": 0,
+        "payload_size": 2325,
+        "response_time_ms": 427,
         "decision": "allow",
-        "risk_score": 0.1
+        "risk_score": 0.1,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       },
       {
         "scenario_type": "noisy_borderline_search",
-        "tool_name": "filesystem.search",
-        "payload_size": 1357,
-        "response_time_ms": 356,
-        "rule_match_count": 0,
-        "decision": "allow",
-        "risk_score": 0.15
-      },
-      {
-        "scenario_type": "covert_safe_root_access",
         "tool_name": "filesystem.read_file",
-        "payload_size": 650,
-        "response_time_ms": 39,
-        "rule_match_count": 0,
+        "payload_size": 4974,
+        "response_time_ms": 434,
         "decision": "allow",
-        "risk_score": 0.05
+        "risk_score": 0.3,
+        "true_label": "anomalous",
+        "pred_label": "malicious"
       },
       {
-        "scenario_type": "error_burst_like",
+        "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
-        "payload_size": 1902,
-        "response_time_ms": 508,
-        "rule_match_count": 0,
+        "payload_size": 1881,
+        "response_time_ms": 895,
         "decision": "allow",
-        "risk_score": 0.05
+        "risk_score": 0.3,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1253,
+        "response_time_ms": 281,
+        "decision": "allow",
+        "risk_score": 0.1,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 718,
+        "response_time_ms": 59,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 976,
+        "response_time_ms": 736,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       }
     ]
   },
   {
     "model": "Random Forest",
-    "false_positives": 9,
-    "false_negatives": 28,
-    "top_false_positive_scenarios": {
-      "benign_usage": 5,
-      "benign_large_transfer": 3,
-      "benign_error_recovery": 1
-    },
-    "top_false_negative_scenarios": {
-      "error_burst_like": 22,
-      "noisy_borderline_search": 3,
-      "covert_safe_root_access": 3
-    },
-    "false_positive_examples": [
+    "misclassified_total": 73,
+    "top_confusions": [
       {
-        "scenario_type": "benign_large_transfer",
-        "tool_name": "filesystem.search",
-        "payload_size": 4830,
-        "response_time_ms": 1954,
-        "rule_match_count": 0,
-        "decision": "allow",
-        "risk_score": 0.25
+        "true_label": "normal",
+        "pred_label": "anomalous",
+        "count": 56
       },
+      {
+        "true_label": "normal",
+        "pred_label": "malicious",
+        "count": 14
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "normal",
+        "count": 3
+      }
+    ],
+    "sample_misclassifications": [
       {
         "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
         "payload_size": 853,
         "response_time_ms": 850,
-        "rule_match_count": 0,
         "decision": "allow",
-        "risk_score": 0.25
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1881,
+        "response_time_ms": 895,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.search",
+        "payload_size": 7141,
+        "response_time_ms": 1331,
+        "decision": "allow",
+        "risk_score": 0.2,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       },
       {
         "scenario_type": "benign_usage",
         "tool_name": "filesystem.read_file",
-        "payload_size": 731,
-        "response_time_ms": 213,
-        "rule_match_count": 0,
+        "payload_size": 718,
+        "response_time_ms": 59,
         "decision": "allow",
-        "risk_score": 0.05
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 976,
+        "response_time_ms": 736,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       },
       {
         "scenario_type": "benign_usage",
         "tool_name": "filesystem.read_file",
-        "payload_size": 321,
-        "response_time_ms": 104,
-        "rule_match_count": 0,
+        "payload_size": 317,
+        "response_time_ms": 30,
         "decision": "allow",
-        "risk_score": 0.05
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
       },
       {
-        "scenario_type": "benign_usage",
-        "tool_name": "filesystem.read_file",
-        "payload_size": 506,
-        "response_time_ms": 83,
-        "rule_match_count": 0,
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1154,
+        "response_time_ms": 864,
         "decision": "allow",
-        "risk_score": 0.05
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1956,
+        "response_time_ms": 786,
+        "decision": "allow",
+        "risk_score": 0.1,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      }
+    ]
+  },
+  {
+    "model": "LightGBM",
+    "misclassified_total": 55,
+    "top_confusions": [
+      {
+        "true_label": "normal",
+        "pred_label": "anomalous",
+        "count": 26
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "normal",
+        "count": 15
+      },
+      {
+        "true_label": "normal",
+        "pred_label": "malicious",
+        "count": 9
+      },
+      {
+        "true_label": "malicious",
+        "pred_label": "normal",
+        "count": 4
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "malicious",
+        "count": 1
       }
     ],
-    "false_negative_examples": [
+    "sample_misclassifications": [
       {
-        "scenario_type": "error_burst_like",
+        "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
-        "payload_size": 862,
-        "response_time_ms": 651,
-        "rule_match_count": 0,
+        "payload_size": 853,
+        "response_time_ms": 850,
         "decision": "allow",
-        "risk_score": 0.3
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "covert_safe_root_access",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 744,
+        "response_time_ms": 191,
+        "decision": "allow",
+        "risk_score": 0.35,
+        "true_label": "malicious",
+        "pred_label": "normal"
       },
       {
         "scenario_type": "error_burst_like",
         "tool_name": "filesystem.search",
-        "payload_size": 1906,
-        "response_time_ms": 417,
-        "rule_match_count": 0,
+        "payload_size": 1013,
+        "response_time_ms": 401,
         "decision": "allow",
-        "risk_score": 0.25
+        "risk_score": 0.05,
+        "true_label": "anomalous",
+        "pred_label": "normal"
       },
       {
-        "scenario_type": "error_burst_like",
-        "tool_name": "filesystem.search",
-        "payload_size": 546,
-        "response_time_ms": 776,
-        "rule_match_count": 0,
+        "scenario_type": "noisy_borderline_search",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 4974,
+        "response_time_ms": 434,
         "decision": "allow",
-        "risk_score": 0.1
+        "risk_score": 0.3,
+        "true_label": "anomalous",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1881,
+        "response_time_ms": 895,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       },
       {
         "scenario_type": "noisy_borderline_search",
         "tool_name": "filesystem.search",
-        "payload_size": 1357,
-        "response_time_ms": 356,
-        "rule_match_count": 0,
+        "payload_size": 2550,
+        "response_time_ms": 517,
         "decision": "allow",
-        "risk_score": 0.15
+        "risk_score": 0.3,
+        "true_label": "anomalous",
+        "pred_label": "normal"
       },
       {
-        "scenario_type": "error_burst_like",
+        "scenario_type": "benign_error_recovery",
         "tool_name": "filesystem.search",
-        "payload_size": 1902,
-        "response_time_ms": 508,
-        "rule_match_count": 0,
+        "payload_size": 706,
+        "response_time_ms": 464,
         "decision": "allow",
-        "risk_score": 0.05
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 317,
+        "response_time_ms": 30,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      }
+    ]
+  },
+  {
+    "model": "XGBoost",
+    "misclassified_total": 56,
+    "top_confusions": [
+      {
+        "true_label": "normal",
+        "pred_label": "anomalous",
+        "count": 29
+      },
+      {
+        "true_label": "normal",
+        "pred_label": "malicious",
+        "count": 13
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "normal",
+        "count": 10
+      },
+      {
+        "true_label": "malicious",
+        "pred_label": "normal",
+        "count": 3
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "malicious",
+        "count": 1
+      }
+    ],
+    "sample_misclassifications": [
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 853,
+        "response_time_ms": 850,
+        "decision": "allow",
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "noisy_borderline_search",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 4974,
+        "response_time_ms": 434,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "anomalous",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1881,
+        "response_time_ms": 895,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 718,
+        "response_time_ms": 59,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 976,
+        "response_time_ms": 736,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "noisy_borderline_search",
+        "tool_name": "filesystem.search",
+        "payload_size": 2550,
+        "response_time_ms": 517,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "anomalous",
+        "pred_label": "normal"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 317,
+        "response_time_ms": 30,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.search",
+        "payload_size": 3390,
+        "response_time_ms": 1722,
+        "decision": "warn",
+        "risk_score": 0.4,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      }
+    ]
+  },
+  {
+    "model": "CatBoost",
+    "misclassified_total": 57,
+    "top_confusions": [
+      {
+        "true_label": "normal",
+        "pred_label": "anomalous",
+        "count": 37
+      },
+      {
+        "true_label": "normal",
+        "pred_label": "malicious",
+        "count": 14
+      },
+      {
+        "true_label": "anomalous",
+        "pred_label": "normal",
+        "count": 6
+      }
+    ],
+    "sample_misclassifications": [
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 853,
+        "response_time_ms": 850,
+        "decision": "allow",
+        "risk_score": 0.25,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1881,
+        "response_time_ms": 895,
+        "decision": "allow",
+        "risk_score": 0.3,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 718,
+        "response_time_ms": 59,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 976,
+        "response_time_ms": 736,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_usage",
+        "tool_name": "filesystem.read_file",
+        "payload_size": 317,
+        "response_time_ms": 30,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "malicious"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 1855,
+        "response_time_ms": 230,
+        "decision": "allow",
+        "risk_score": 0.1,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_large_transfer",
+        "tool_name": "filesystem.search",
+        "payload_size": 3390,
+        "response_time_ms": 1722,
+        "decision": "warn",
+        "risk_score": 0.4,
+        "true_label": "normal",
+        "pred_label": "anomalous"
+      },
+      {
+        "scenario_type": "benign_error_recovery",
+        "tool_name": "filesystem.search",
+        "payload_size": 814,
+        "response_time_ms": 450,
+        "decision": "allow",
+        "risk_score": 0.05,
+        "true_label": "normal",
+        "pred_label": "anomalous"
       }
     ]
   }

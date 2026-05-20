@@ -1,42 +1,42 @@
 [
   {
-    "feature": "feature_response_size",
-    "importance": 0.2386
-  },
-  {
     "feature": "feature_response_time_ms",
-    "importance": 0.1747
-  },
-  {
-    "feature": "feature_payload_size",
-    "importance": 0.1235
-  },
-  {
-    "feature": "feature_tool_name_filesystem.search",
-    "importance": 0.0452
+    "importance": 0.2267
   },
   {
     "feature": "feature_arg_count",
-    "importance": 0.0446
+    "importance": 0.1501
   },
   {
-    "feature": "feature_sensitive_keyword_flag_True",
-    "importance": 0.0429
+    "feature": "feature_payload_size",
+    "importance": 0.1236
   },
   {
-    "feature": "feature_sensitive_keyword_flag_False",
-    "importance": 0.0392
+    "feature": "feature_tool_name_filesystem.search",
+    "importance": 0.1099
   },
   {
-    "feature": "feature_private_ip_flag_True",
-    "importance": 0.035
+    "feature": "feature_response_size",
+    "importance": 0.0845
   },
   {
-    "feature": "feature_is_error_True",
-    "importance": 0.0336
+    "feature": "feature_transport_type_streamable_http",
+    "importance": 0.0439
   },
   {
-    "feature": "feature_is_error_False",
-    "importance": 0.0302
+    "feature": "feature_tool_name_web.fetch",
+    "importance": 0.0405
+  },
+  {
+    "feature": "feature_external_url_flag_True",
+    "importance": 0.0385
+  },
+  {
+    "feature": "feature_transport_type_stdio",
+    "importance": 0.0369
+  },
+  {
+    "feature": "feature_external_url_flag_False",
+    "importance": 0.0341
   }
 ]

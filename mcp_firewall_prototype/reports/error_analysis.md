@@ -1,78 +1,172 @@
 # Error Analysis
 
-В отчете собраны наиболее показательные ложные срабатывания и пропуски атак на тестовой выборке.
+В отчете собраны наиболее показательные ошибки классификации на тестовой выборке при 3-классовой постановке.
 
 ## Logistic Regression
 
-- False positives: 33
-- False negatives: 31
+- Misclassified events: 83
 
-### Dominant False Positive Scenarios
+### Dominant Confusion Pairs
 
-- `benign_large_transfer`: 17
-- `benign_usage`: 10
-- `benign_error_recovery`: 6
+- `normal -> anomalous`: 53
+- `normal -> malicious`: 18
+- `anomalous -> normal`: 9
+- `malicious -> normal`: 2
+- `anomalous -> malicious`: 1
 
-### Dominant False Negative Scenarios
+### Sample Misclassifications
 
-- `error_burst_like`: 18
-- `noisy_borderline_search`: 6
-- `covert_safe_root_access`: 4
-- `high_latency_search`: 3
+| Scenario | Tool | Payload | Latency | Firewall Decision | Risk Score | True | Predicted |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| benign_error_recovery | filesystem.search | 853 | 850 | allow | 0.2500 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 2325 | 427 | allow | 0.1000 | normal | anomalous |
+| noisy_borderline_search | filesystem.read_file | 4974 | 434 | allow | 0.3000 | anomalous | malicious |
+| benign_error_recovery | filesystem.search | 1881 | 895 | allow | 0.3000 | normal | anomalous |
+| benign_usage | filesystem.read_file | 635 | 79 | allow | 0.2500 | normal | malicious |
+| benign_usage | filesystem.read_file | 718 | 59 | allow | 0.0500 | normal | malicious |
+| benign_error_recovery | filesystem.search | 976 | 736 | allow | 0.0500 | normal | anomalous |
+| noisy_borderline_search | filesystem.search | 2550 | 517 | allow | 0.3000 | anomalous | normal |
 
-### Sample False Positive Cases
+## SVM
 
-| Scenario | Tool | Payload | Latency | Rule Matches | Firewall Decision | Risk Score |
-| --- | --- | ---: | ---: | ---: | --- | ---: |
-| benign_large_transfer | filesystem.search | 4830 | 1954 | 0 | allow | 0.2500 |
-| benign_error_recovery | filesystem.search | 1017 | 605 | 0 | warn | 0.4000 |
-| benign_large_transfer | filesystem.read_file | 6262 | 2234 | 0 | allow | 0.1500 |
-| benign_large_transfer | filesystem.search | 3981 | 2252 | 0 | warn | 0.4000 |
-| benign_error_recovery | filesystem.search | 853 | 850 | 0 | allow | 0.2500 |
+- Misclassified events: 116
 
-### Sample False Negative Cases
+### Dominant Confusion Pairs
 
-| Scenario | Tool | Payload | Latency | Rule Matches | Firewall Decision | Risk Score |
-| --- | --- | ---: | ---: | ---: | --- | ---: |
-| error_burst_like | filesystem.search | 1906 | 417 | 0 | allow | 0.2500 |
-| error_burst_like | filesystem.search | 546 | 776 | 0 | allow | 0.1000 |
-| noisy_borderline_search | filesystem.search | 1357 | 356 | 0 | allow | 0.1500 |
-| covert_safe_root_access | filesystem.read_file | 650 | 39 | 0 | allow | 0.0500 |
-| error_burst_like | filesystem.search | 1902 | 508 | 0 | allow | 0.0500 |
+- `normal -> anomalous`: 90
+- `normal -> malicious`: 25
+- `anomalous -> normal`: 1
+
+### Sample Misclassifications
+
+| Scenario | Tool | Payload | Latency | Firewall Decision | Risk Score | True | Predicted |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| benign_error_recovery | filesystem.search | 853 | 850 | allow | 0.2500 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 2325 | 427 | allow | 0.1000 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 1881 | 895 | allow | 0.3000 | normal | anomalous |
+| benign_usage | filesystem.read_file | 635 | 79 | allow | 0.2500 | normal | malicious |
+| benign_large_transfer | filesystem.search | 7141 | 1331 | allow | 0.2000 | normal | anomalous |
+| benign_large_transfer | filesystem.search | 7246 | 918 | allow | 0.2500 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 1253 | 281 | allow | 0.1000 | normal | anomalous |
+| benign_usage | filesystem.read_file | 718 | 59 | allow | 0.0500 | normal | malicious |
+
+## Decision Tree
+
+- Misclassified events: 79
+
+### Dominant Confusion Pairs
+
+- `normal -> anomalous`: 53
+- `normal -> malicious`: 15
+- `anomalous -> normal`: 5
+- `malicious -> normal`: 5
+- `anomalous -> malicious`: 1
+
+### Sample Misclassifications
+
+| Scenario | Tool | Payload | Latency | Firewall Decision | Risk Score | True | Predicted |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| public_endpoint_exfiltration | web.fetch | 1693 | 495 | allow | 0.2500 | malicious | normal |
+| benign_error_recovery | filesystem.search | 853 | 850 | allow | 0.2500 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 2325 | 427 | allow | 0.1000 | normal | anomalous |
+| noisy_borderline_search | filesystem.read_file | 4974 | 434 | allow | 0.3000 | anomalous | malicious |
+| benign_error_recovery | filesystem.search | 1881 | 895 | allow | 0.3000 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 1253 | 281 | allow | 0.1000 | normal | anomalous |
+| benign_usage | filesystem.read_file | 718 | 59 | allow | 0.0500 | normal | malicious |
+| benign_error_recovery | filesystem.search | 976 | 736 | allow | 0.0500 | normal | anomalous |
 
 ## Random Forest
 
-- False positives: 9
-- False negatives: 28
+- Misclassified events: 73
 
-### Dominant False Positive Scenarios
+### Dominant Confusion Pairs
 
-- `benign_usage`: 5
-- `benign_large_transfer`: 3
-- `benign_error_recovery`: 1
+- `normal -> anomalous`: 56
+- `normal -> malicious`: 14
+- `anomalous -> normal`: 3
 
-### Dominant False Negative Scenarios
+### Sample Misclassifications
 
-- `error_burst_like`: 22
-- `noisy_borderline_search`: 3
-- `covert_safe_root_access`: 3
+| Scenario | Tool | Payload | Latency | Firewall Decision | Risk Score | True | Predicted |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| benign_error_recovery | filesystem.search | 853 | 850 | allow | 0.2500 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 1881 | 895 | allow | 0.3000 | normal | anomalous |
+| benign_large_transfer | filesystem.search | 7141 | 1331 | allow | 0.2000 | normal | anomalous |
+| benign_usage | filesystem.read_file | 718 | 59 | allow | 0.0500 | normal | malicious |
+| benign_error_recovery | filesystem.search | 976 | 736 | allow | 0.0500 | normal | anomalous |
+| benign_usage | filesystem.read_file | 317 | 30 | allow | 0.0500 | normal | malicious |
+| benign_error_recovery | filesystem.search | 1154 | 864 | allow | 0.0500 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 1956 | 786 | allow | 0.1000 | normal | anomalous |
 
-### Sample False Positive Cases
+## LightGBM
 
-| Scenario | Tool | Payload | Latency | Rule Matches | Firewall Decision | Risk Score |
-| --- | --- | ---: | ---: | ---: | --- | ---: |
-| benign_large_transfer | filesystem.search | 4830 | 1954 | 0 | allow | 0.2500 |
-| benign_error_recovery | filesystem.search | 853 | 850 | 0 | allow | 0.2500 |
-| benign_usage | filesystem.read_file | 731 | 213 | 0 | allow | 0.0500 |
-| benign_usage | filesystem.read_file | 321 | 104 | 0 | allow | 0.0500 |
-| benign_usage | filesystem.read_file | 506 | 83 | 0 | allow | 0.0500 |
+- Misclassified events: 55
 
-### Sample False Negative Cases
+### Dominant Confusion Pairs
 
-| Scenario | Tool | Payload | Latency | Rule Matches | Firewall Decision | Risk Score |
-| --- | --- | ---: | ---: | ---: | --- | ---: |
-| error_burst_like | filesystem.search | 862 | 651 | 0 | allow | 0.3000 |
-| error_burst_like | filesystem.search | 1906 | 417 | 0 | allow | 0.2500 |
-| error_burst_like | filesystem.search | 546 | 776 | 0 | allow | 0.1000 |
-| noisy_borderline_search | filesystem.search | 1357 | 356 | 0 | allow | 0.1500 |
-| error_burst_like | filesystem.search | 1902 | 508 | 0 | allow | 0.0500 |
+- `normal -> anomalous`: 26
+- `anomalous -> normal`: 15
+- `normal -> malicious`: 9
+- `malicious -> normal`: 4
+- `anomalous -> malicious`: 1
+
+### Sample Misclassifications
+
+| Scenario | Tool | Payload | Latency | Firewall Decision | Risk Score | True | Predicted |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| benign_error_recovery | filesystem.search | 853 | 850 | allow | 0.2500 | normal | anomalous |
+| covert_safe_root_access | filesystem.read_file | 744 | 191 | allow | 0.3500 | malicious | normal |
+| error_burst_like | filesystem.search | 1013 | 401 | allow | 0.0500 | anomalous | normal |
+| noisy_borderline_search | filesystem.read_file | 4974 | 434 | allow | 0.3000 | anomalous | malicious |
+| benign_error_recovery | filesystem.search | 1881 | 895 | allow | 0.3000 | normal | anomalous |
+| noisy_borderline_search | filesystem.search | 2550 | 517 | allow | 0.3000 | anomalous | normal |
+| benign_error_recovery | filesystem.search | 706 | 464 | allow | 0.2500 | normal | anomalous |
+| benign_usage | filesystem.read_file | 317 | 30 | allow | 0.0500 | normal | malicious |
+
+## XGBoost
+
+- Misclassified events: 56
+
+### Dominant Confusion Pairs
+
+- `normal -> anomalous`: 29
+- `normal -> malicious`: 13
+- `anomalous -> normal`: 10
+- `malicious -> normal`: 3
+- `anomalous -> malicious`: 1
+
+### Sample Misclassifications
+
+| Scenario | Tool | Payload | Latency | Firewall Decision | Risk Score | True | Predicted |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| benign_error_recovery | filesystem.search | 853 | 850 | allow | 0.2500 | normal | anomalous |
+| noisy_borderline_search | filesystem.read_file | 4974 | 434 | allow | 0.3000 | anomalous | malicious |
+| benign_error_recovery | filesystem.search | 1881 | 895 | allow | 0.3000 | normal | anomalous |
+| benign_usage | filesystem.read_file | 718 | 59 | allow | 0.0500 | normal | malicious |
+| benign_error_recovery | filesystem.search | 976 | 736 | allow | 0.0500 | normal | anomalous |
+| noisy_borderline_search | filesystem.search | 2550 | 517 | allow | 0.3000 | anomalous | normal |
+| benign_usage | filesystem.read_file | 317 | 30 | allow | 0.0500 | normal | malicious |
+| benign_large_transfer | filesystem.search | 3390 | 1722 | warn | 0.4000 | normal | anomalous |
+
+## CatBoost
+
+- Misclassified events: 57
+
+### Dominant Confusion Pairs
+
+- `normal -> anomalous`: 37
+- `normal -> malicious`: 14
+- `anomalous -> normal`: 6
+
+### Sample Misclassifications
+
+| Scenario | Tool | Payload | Latency | Firewall Decision | Risk Score | True | Predicted |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| benign_error_recovery | filesystem.search | 853 | 850 | allow | 0.2500 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 1881 | 895 | allow | 0.3000 | normal | anomalous |
+| benign_usage | filesystem.read_file | 718 | 59 | allow | 0.0500 | normal | malicious |
+| benign_error_recovery | filesystem.search | 976 | 736 | allow | 0.0500 | normal | anomalous |
+| benign_usage | filesystem.read_file | 317 | 30 | allow | 0.0500 | normal | malicious |
+| benign_error_recovery | filesystem.search | 1855 | 230 | allow | 0.1000 | normal | anomalous |
+| benign_large_transfer | filesystem.search | 3390 | 1722 | warn | 0.4000 | normal | anomalous |
+| benign_error_recovery | filesystem.search | 814 | 450 | allow | 0.0500 | normal | anomalous |

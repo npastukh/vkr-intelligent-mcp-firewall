@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from mcp_firewall.config import FirewallConfig
-from mcp_firewall.models import AnalysisResult, RuleMatch
+from mcp_firewall.models import AnalysisResult, PrivacyAssessment, RuleMatch
 
 
 class DecisionEngine:
@@ -13,6 +13,7 @@ class DecisionEngine:
         risk_score: float,
         rule_matches: list[RuleMatch],
         features: dict[str, float | int | str | bool],
+        privacy_assessment: PrivacyAssessment | None = None,
     ) -> AnalysisResult:
         block_reasons = [match for match in rule_matches if match.severity == "block"]
         warn_reasons = [match for match in rule_matches if match.severity == "warn"]
@@ -25,6 +26,7 @@ class DecisionEngine:
                 rule_matches=rule_matches,
                 features=features,
                 rationale=rationale,
+                privacy_assessment=privacy_assessment,
             )
 
         if risk_score >= self._config.block_risk_threshold:
@@ -34,6 +36,7 @@ class DecisionEngine:
                 rule_matches=rule_matches,
                 features=features,
                 rationale="ML risk score exceeded block threshold.",
+                privacy_assessment=privacy_assessment,
             )
 
         if warn_reasons or risk_score >= self._config.warn_risk_threshold:
@@ -44,6 +47,7 @@ class DecisionEngine:
                 rule_matches=rule_matches,
                 features=features,
                 rationale=reasons,
+                privacy_assessment=privacy_assessment,
             )
 
         return AnalysisResult(
@@ -52,4 +56,5 @@ class DecisionEngine:
             rule_matches=rule_matches,
             features=features,
             rationale="No blocking rules matched and risk score is within safe range.",
+            privacy_assessment=privacy_assessment,
         )

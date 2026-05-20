@@ -18,14 +18,13 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     project_root = Path(__file__).resolve().parents[2]
-    dashboard_root = project_root.parent / "mcp_firewall_dashboard"
 
     rows = build_dataset(records=args.records, seed=args.seed)
 
     csv_path = project_root / "data" / "synthetic_mcp_events.csv"
     jsonl_path = project_root / "data" / "synthetic_mcp_events.jsonl"
     report_path = project_root / "reports" / "eda_summary.md"
-    dashboard_path = dashboard_root / "data" / "dashboard.json"
+    dashboard_path = project_root / "data" / "dashboard.json"
 
     write_csv(rows, csv_path)
     write_jsonl(rows, jsonl_path)
@@ -33,12 +32,13 @@ def main() -> None:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(summarize([{key: str(value) for key, value in row.items()} for row in rows]), encoding="utf-8")
 
-    dashboard_path.parent.mkdir(parents=True, exist_ok=True)
     dashboard_payload = build_dashboard_payload(
         [{key: str(value) for key, value in row.items()} for row in rows],
         load_evaluation_payload(project_root),
     )
-    dashboard_path.write_text(__import__("json").dumps(dashboard_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    serialized = __import__("json").dumps(dashboard_payload, ensure_ascii=False, indent=2)
+    dashboard_path.parent.mkdir(parents=True, exist_ok=True)
+    dashboard_path.write_text(serialized, encoding="utf-8")
 
     print(f"Dataset CSV: {csv_path}")
     print(f"Dataset JSONL: {jsonl_path}")
